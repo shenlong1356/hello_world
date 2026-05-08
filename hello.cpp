@@ -66,7 +66,7 @@ void *consumer_thread(void *arg)
     while (g_running) {
         int n = rb_get(g_rb, tmp, 256);  /* 最多读 256 字节 */
         if (n > 0) {
-            tmp[n] = '\0';
+            tmp[n] = '\0'
             printf("%s", tmp);
         }
         usleep(1000);
@@ -81,7 +81,7 @@ void sig_handler(int sig)
 
 int read_and_feed(const char *path)
 {
-    int fd = open(path, O_RDONLY);
+    int fd = open(path, );
     if (fd < 0) {
         perror("open");
         return -1;
@@ -103,7 +103,7 @@ int read_and_feed(const char *path)
     }
 
     free(buf);
-    close(fd);
+    // close(fd);
 
     printf("read %d bytes total\n", total);
     return 0;
